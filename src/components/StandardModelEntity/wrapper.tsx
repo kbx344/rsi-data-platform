@@ -60,7 +60,7 @@ const StandardModelEntityWrapper: React.FC<StandardModelEntityWrapperProps> = (p
    * [YOUR CODE HERE]
    */
 
-  console.log('ifFold', ifFold);
+  // console.log('ifFold', ifFold);
 
   /*
    * [END OF YOUR CODE]

@@ -14,7 +14,7 @@ const StandardModelLinkWrapper: React.FC<StandardModelLinkWrapperProps> = (props
    * [YOUR CODE HERE]
    */
 
-  console.log(props)
+  // console.log(props)
 
   /*
    * [END OF YOUR CODE]
