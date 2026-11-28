@@ -23,26 +23,26 @@
 `package.json` 里有一条本地依赖：
 
 ```json
-"@horsecoder/visual-core": "file:../rsi-flow-visual"
+"@horsecoder/visual-core": "file:../rsi-data-visual"
 ```
 
-它指向与本项目**同级**的 `rsi-flow-visual` 目录。所以要先把它 clone 成这个名字：
+它指向与本项目**同级**的 `rsi-data-visual` 目录——也就是前端编排框架仓库的名字，`git clone` 下来默认就是这个目录名，**不需要改名**：
 
 ```bash
 cd <你的工作目录>
-git clone https://github.com/kbx344/rsi-data-visual.git rsi-flow-visual
-git clone https://github.com/kbx344/rsi-data-platform.git rsi-flow-platform
+git clone https://github.com/kbx344/rsi-data-visual.git
+git clone https://github.com/kbx344/rsi-data-platform.git
 ```
 
 结果目录结构必须是：
 
 ```
 工作目录/
-├── rsi-flow-visual/     ← 必须是这个目录名，否则依赖解析失败
-└── rsi-flow-platform/   ← 本项目
+├── rsi-data-visual/     ← 同级，名字必须叫 rsi-data-visual
+└── rsi-data-platform/   ← 本项目
 ```
 
-> 为什么不改依赖路径：这样与你本地开发时的目录结构完全一致，改动最少、风险最低。
+> `rsi-data-visual` 已经把构建产物 `dist/` 一起提交了，clone 下来直接可用，不必自己 build。若目录名被改过，`pnpm install` 会报找不到本地包 `@horsecoder/visual-core`。
 
 ---
 
@@ -51,7 +51,7 @@ git clone https://github.com/kbx344/rsi-data-platform.git rsi-flow-platform
 Windows：
 
 ```powershell
-cd rsi-flow-platform
+cd rsi-data-platform
 .\setup-frontend.ps1        # 会自动补 clone visual（若缺）+ pnpm install
 pnpm dev
 ```
@@ -59,7 +59,7 @@ pnpm dev
 手动：
 
 ```bash
-cd rsi-flow-platform
+cd rsi-data-platform
 pnpm install
 pnpm dev
 ```
