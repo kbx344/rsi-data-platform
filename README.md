@@ -121,3 +121,4 @@ NEXT_PUBLIC_ENGINE_BASE=http://127.0.0.1:39910
 1. **不要走 Next dev 的 rewrite 代理**：`next.config` 里 `/flowTesting-core/:path*` 的 rewrite 有 30 秒超时，Q09 这类要跑 65 秒的题会被切断并返回 500。本项目已改为前端**直连** `127.0.0.1:39910`（并让后端开了 CORS）。
 2. 前端只负责触发与展示，判对错在后端（抽 `(X)` 与标准答案比对）。
 3. 无模型 key 时，除 Q10 外其它题会返回错误信息，属预期。
+4. Windows 上 `pnpm install` 可能打印 `Failed to create symlink ... rw@1.3.3 ... os error 2` 并让退出码非零，这是系统未开"开发者模式"导致个别深层依赖无法建软链，**不影响本项目运行**：只要 `node_modules/@horsecoder/visual-core/dist/index.js` 存在，直接 `pnpm dev` 即可。若坚持清零，可开启 Windows 开发者模式后重装。
